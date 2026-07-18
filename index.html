@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#9fc8e8" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%B6%3C/text%3E%3C/svg%3E" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>挪亞方舟建造 Noah's Ark 3D</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <canvas id="gameCanvas" aria-label="挪亞方舟建造 3D 遊戲畫面"></canvas>
+
+      <!-- 頂部:階段 + 建造進度 -->
+      <header class="topbar">
+        <span id="phaseLabel" class="phase-label">建造方舟</span>
+        <div class="storm-panel" id="stormPanel" hidden>
+          <span class="storm-cap" id="pieceLabel">0/0</span>
+          <div class="storm-track"><div class="storm-fill" id="stormFill"></div></div>
+        </div>
+      </header>
+
+      <div class="message-ribbon" id="statusMessage">選擇後開始。</div>
+      <div class="commentary-bar" id="commentaryBar" hidden></div>
+
+      <!-- 操作提示 -->
+      <div class="controls-panel" id="controlsPanel" hidden>
+        <div id="controlsHint">方向鍵/WASD 移動木板 ・ 空白鍵/Enter 放下(對準發亮綠框) ・ V 視角</div>
+      </div>
+
+      <!-- 觸控(點按式十字+放下) -->
+      <div class="touch-controls" id="touchControls">
+        <button id="touchLeft" class="touch-action alt">◀</button>
+        <button id="touchUp" class="touch-action alt">▲</button>
+        <button id="touchDown" class="touch-action alt">▼</button>
+        <button id="touchRight" class="touch-action alt">▶</button>
+        <button id="touchPlace" class="touch-action">放下</button>
+      </div>
+
+      <div class="hud-buttons">
+        <button id="menuButton">選單</button>
+        <button id="audioButton">音效開啟</button>
+        <button id="cameraButton">視角</button>
+        <button id="fullscreenButton" title="全螢幕">⛶ 全螢幕</button>
+      </div>
+
+      <!-- 直向轉橫提示 -->
+      <div class="rotate-hint" id="rotateHint">
+        <div class="rotate-card">
+          <div class="rotate-icon">📱↻</div>
+          <p>請把裝置轉成<strong>橫向</strong>再玩,方舟工地才裝得下!</p>
+        </div>
+      </div>
+
+      <!-- 結算/反思 -->
+      <div class="overlay-shell" id="matchOverlay">
+        <div class="overlay-card">
+          <p class="overlay-eyebrow" id="overlayEyebrow">創世記 6:22・7:16</p>
+          <h2 id="overlayTitle">—</h2>
+          <p id="overlayText">—</p>
+          <div class="overlay-actions">
+            <button id="overlayMenuButton">回選單</button>
+            <button id="overlayReplayButton">再蓋一次</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 主選單 -->
+      <div class="home-screen visible" id="homeScreen">
+        <div class="home-card">
+          <p class="home-eyebrow">創世記 6-7・照神所吩咐的</p>
+          <h1>挪亞方舟建造</h1>
+          <p class="home-sub">照著神給的圖樣,一間一間地造——蓋好方舟、迎動物成對進舟;門,是耶和華親手關的。</p>
+
+          <div class="home-row">
+            <label for="difficultySelect">難度</label>
+            <select id="difficultySelect">
+              <option value="kids">幼兒(件數少)</option>
+              <option value="child">兒童(件數少)</option>
+              <option value="easy" selected>入門(完整方舟)</option>
+              <option value="normal">標準</option>
+              <option value="hard">職業</option>
+            </select>
+            <label for="audioSelect">音效</label>
+            <select id="audioSelect">
+              <option value="on" selected>開啟</option>
+              <option value="off">靜音</option>
+            </select>
+          </div>
+
+          <p class="home-hint" id="modeHint">方向鍵把手上的木板推到<strong>發亮的綠框</strong>,空白鍵放下——放錯不會怎樣,再試就好。全部放完:動物成對進舟、耶和華關門(創7:16)、大雨降下、方舟浮起。永遠不會輸。</p>
+          <button class="start-button" id="startButton">開始建造</button>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+    <script>
+    try {
+      if (location.hostname.endsWith('netlify.app')) {
+        navigator.sendBeacon?.('https://hfpc-play-stats.summer09201017.workers.dev/api/ping?g=noahark3d');
+      }
+    } catch (_) {}
+    </script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "挪亞方舟建造 Noah's Ark 3D",
+  "short_name": "方舟建造",
+  "description": "創世記 6-7 的 3D 聖經遊戲——照神的圖樣一間一間地造方舟,動物成對進舟,耶和華關門,洪水中方舟浮起。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#9fc8e8",
+  "theme_color": "#9fc8e8",
+  "orientation": "landscape",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
