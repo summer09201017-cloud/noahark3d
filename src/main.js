@@ -84,6 +84,10 @@ game.onEvent = (event) => {
       pushCommentary("大雨降下,水往上漲——方舟浮起來了!", "cool");
       break;
     case "finish":
+      try { if (!['localhost','127.0.0.1'].includes(location.hostname)) {   // -done:玩完一局(t=本局秒數,/stats 使用次數與平均停留吃這個)
+        var __dt = Math.round((Date.now() - (window.__matchT0 || Date.now())) / 1000);
+        navigator.sendBeacon?.('https://hfpc-play-stats.summer09201017.workers.dev/api/ping?g=noahark3d-done&t=' + __dt);
+      } } catch (_) {}
       audio.stopWind();
       speakLine("挪亞就這樣行。凡神所吩咐的,他都照樣行了。");
       ui.matchOverlay.classList.add("visible");
@@ -176,7 +180,7 @@ function beginRun() {
   ui.controlsPanel.hidden = false;
   game.start();
 }
-ui.startButton.addEventListener("click", beginRun);
+ui.startButton.addEventListener("click", () => { window.__matchT0 = Date.now(); beginRun(); });   // -done beacon 用:本局開始時間
 ui.overlayReplayButton.addEventListener("click", () => { audio.uiTap(); ui.matchOverlay.classList.remove("visible"); beginRun(); });
 ui.overlayMenuButton.addEventListener("click", () => {
   audio.uiTap();
