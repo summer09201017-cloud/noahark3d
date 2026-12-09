@@ -31,10 +31,7 @@
 
       <!-- 觸控(點按式十字+放下) -->
       <div class="touch-controls" id="touchControls">
-        <p class="ver-note-row" style="margin:.7rem 0 0;text-align:center">
-            <button type="button" id="appVerOpen" style="font:inherit;font-size:.82rem;line-height:1.2;padding:.5rem 1rem;min-height:40px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:999px;opacity:.65;cursor:pointer">🏷️ 改版簡歷・看看前幾版做了什麼</button>
-          </p>
-          <button id="touchLeft" class="touch-action alt">◀</button>
+        <button id="touchLeft" class="touch-action alt">◀</button>
         <button id="touchUp" class="touch-action alt">▲</button>
         <button id="touchDown" class="touch-action alt">▼</button>
         <button id="touchRight" class="touch-action alt">▶</button>
@@ -93,6 +90,9 @@
           </div>
 
           <p class="home-hint" id="modeHint">方向鍵把手上的木板推到<strong>發亮的綠框</strong>,空白鍵放下——放錯不會怎樣,再試就好。全部放完:動物成對進舟、耶和華關門(創7:16)、大雨降下、方舟浮起。永遠不會輸。</p>
+          <p class="ver-note-row" style="margin:.7rem 0 0;text-align:center">
+            <button type="button" id="appVerOpen" style="font:inherit;font-size:.82rem;line-height:1.2;padding:.5rem 1rem;min-height:40px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:999px;opacity:.65;cursor:pointer">🏷️ 改版簡歷・看看前幾版做了什麼</button>
+          </p>
           <button class="start-button" id="startButton">開始建造</button>
         </div>
       </div>
@@ -228,7 +228,7 @@
   // 最新的放最前面。改版只要在這裡插一筆。
   var APP_VERSIONS = [
     {
-      "v": "nf5",
+      "v": "nf6",
       "d": "2026-12-09",
       "t": "選單多一顆「🏷️ 改版簡歷」鈕。以前畫面右下角只看得到版本號,卻看不到那一版到底做了什麼;現在點開就有這一份清單,視窗右上角有 ✕ 可以直接關掉,家長和老師可以知道每次更新孩子多了哪些東西可以玩。玩法沒有變。"
     },
